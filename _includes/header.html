@@ -1,0 +1,11 @@
+{% assign latest = site.posts.first %}
+<div class="ann">{{ latest.title }} 글이 올라왔어요. <a href="{{ latest.url | relative_url }}">들녘 일지 읽기 &rarr;</a></div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}"><i></i>들녘살이</a>
+    <nav>
+      <a href="{{ '/' | relative_url }}#about">소개</a><a href="{{ '/' | relative_url }}#projects">프로젝트</a><a href="{{ '/' | relative_url }}#history">연혁</a><a href="{{ '/' | relative_url }}#harvest">농사 기록</a><a href="{{ '/blog/' | relative_url }}">들녘 일지</a><a href="{{ '/resume/' | relative_url }}">이력서</a>
+    </nav>
+    <a class="btn p" href="{{ '/' | relative_url }}#contact">꾸러미 문의</a>
+  </div>
+</header>

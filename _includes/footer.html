@@ -1,0 +1,11 @@
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="{{ '/' | relative_url }}"><i></i>들녘살이</a><p>{{ site.data.profile.location }}에서 토종 콩과 잡곡을 기릅니다.</p></div>
+      <div><h4>농장</h4><a href="{{ '/' | relative_url }}#about">소개</a><a href="{{ '/' | relative_url }}#history">연혁</a><a href="{{ '/' | relative_url }}#harvest">농사 기록</a></div>
+      <div><h4>하는 일</h4>{% for p in site.data.projects limit:3 %}<a href="{{ '/' | relative_url }}#{{ p.id }}">{{ p.title }}</a>{% endfor %}</div>
+      <div><h4>소식</h4><a href="{{ '/blog/' | relative_url }}">들녘 일지</a><a href="{{ '/resume/' | relative_url }}">이력서</a><a href="{{ '/' | relative_url }}#contact">연락처</a></div>
+    </div>
+    <div class="copy"><span>&copy; {{ site.time | date: '%Y' }} {{ site.data.profile.farm.name }}</span><span>실습용 가상 인물 자료로 만든 홈페이지입니다.</span></div>
+  </div>
+</footer>
