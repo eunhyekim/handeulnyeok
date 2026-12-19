@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="page">
+  <div class="eyebrow">{{ page.category }}</div>
+  <h1>{{ page.title }}</h1>
+  <div class="meta">{{ page.date | date: '%Y.%m.%d' }} · {{ site.data.profile.name }}</div>
+  {% if page.thumbnail %}<div class="thumb"><img src="{{ page.thumbnail | relative_url }}" alt=""></div>{% endif %}
+  <div class="prose">{{ content }}</div>
+  <a class="back" href="{{ '/blog/' | relative_url }}">&larr; 들녘 일지 목록</a>
+</article>
