@@ -1,0 +1,14 @@
+---
+layout: default
+title: 들녘 일지
+---
+<section class="sec">
+  <div class="wrap">
+    <div class="hd">
+      <div class="eyebrow">들녘 일지</div>
+      <h1>밭에서 쓴 글</h1>
+      <p class="lead">씨앗 나눔, 가뭄, 콩밭 학교까지 계절마다 밭에서 있었던 일을 적습니다.</p>
+    </div>
+    <div class="posts">{% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}</div>
+  </div>
+</section>
