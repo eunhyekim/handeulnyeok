@@ -1,0 +1,162 @@
+---
+layout: default
+---
+{% assign pf = site.data.profile %}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ pf.tagline | replace: ', ', ',<br>' }}</h1>
+    <p class="lead">{{ pf.location }} {{ pf.farm.areaHa }}ha 밭에서 사라져 가는 토종 콩을 다시 심고, 거둔 것을 이웃과 도시 가정에 정직하게 전합니다.</p>
+    <div class="ctas">
+      <a class="btn p" href="#projects">하는 일 보기</a>
+      <a class="btn o" href="#contact">제철 꾸러미 신청 &rarr;</a>
+    </div>
+    <div class="stage">
+      <div class="frame">
+        <div class="bar"><b></b><b></b><b></b><span>{{ pf.farm.name }} · {{ pf.location }}</span></div>
+        <img src="{{ '/images/hero.svg' | relative_url }}" alt="해 뜬 들녘에 콩이 줄지어 자라는 밭 그림">
+      </div>
+      <div class="float f1"><strong>12품종</strong>복원한 토종 콩</div>
+      <div class="float f2"><strong>2019~</strong>유기농 인증 유지</div>
+      <div class="float f3"><strong>140가구</strong>꾸러미 정기 회원</div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <div class="chips">
+      {% assign crops = "콩:#7a9a3a,감자:#c9a56b,고구마:#b0476b,들깨:#5c6b3a,메밀:#e8e1d0,옥수수:#f2c14e,서리태:#2b2b2b,쥐눈이콩:#3d3540,밤콩:#8a5a3b" | split: "," %}
+      {% for c in crops %}{% assign kv = c | split: ":" %}<span class="chip"><i style="background:{{ kv[1] }}"></i>{{ kv[0] }}</span>{% endfor %}
+    </div>
+    <p>유기농으로 기르는 밭작물 9종</p>
+  </div>
+</section>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about">
+      <img src="{{ '/images/avatar.svg' | relative_url }}" alt="밀짚모자를 쓴 {{ pf.name }} 일러스트">
+      <div>
+        <div class="eyebrow">소개</div>
+        <h2>{{ pf.name }} · 밭작물 농업인</h2>
+        <p class="lead" style="margin-top:16px">{{ pf.about }}</p>
+        <p>혼자 하는 농사보다 함께 하는 농사가 오래간다고 믿어, 지역 여성농업인 작목반을 꾸려 공동 작업과 공동 판매를 이끌고 있습니다.</p>
+        <div class="skills">{% for s in pf.skills %}<span>{{ s }}</span>{% endfor %}</div>
+      </div>
+    </div>
+    <div class="stat">
+      <h2>밭에서 시작해 사람으로 이어진 10년</h2>
+      <div class="grid4">{% for s in pf.stats %}<div><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>{% endfor %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="projects" style="padding-top:24px">
+  <div class="wrap">
+    <div class="hd">
+      <div class="eyebrow">프로젝트</div>
+      <h2>씨앗부터 밥상까지, 다섯 가지 일</h2>
+      <p class="lead">종자를 지키고, 물을 아끼고, 사람을 밭으로 부르는 일을 꾸준히 이어 왔습니다.</p>
+      <div class="filters" id="filters">
+        <button data-g="" aria-pressed="true">전체</button>
+        <button data-g="seed" aria-pressed="false">종자·농법</button>
+        <button data-g="people" aria-pressed="false">사람·판매</button>
+      </div>
+    </div>
+    <div id="plist">
+      {% for p in site.data.projects %}
+      {% if p.id == 'native-beans' or p.id == 'smart-irrigation' %}{% assign grp = 'seed' %}{% else %}{% assign grp = 'people' %}{% endif %}
+      <article class="proj" id="{{ p.id }}" data-g="{{ grp }}">
+        <div class="pic"><img src="{{ p.image | relative_url }}" alt="{{ p.title }} 그림"></div>
+        <div>
+          <h3 style="font-size:clamp(22px,2.6vw,30px)">{{ p.title }}</h3>
+          <div class="meta">{{ p.period }} · {{ p.role }}</div>
+          <p>{{ p.summary }}</p>
+          <ul class="res">{% for r in p.results %}<li>{{ r }}</li>{% endfor %}</ul>
+          <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="band">
+    <div class="eyebrow">콩밭 학교</div>
+    <h2>봄에 심은 콩으로 겨울에 메주를 빚어요</h2>
+    <p>파종, 김매기, 콩 타작, 메주 쑤기까지 계절마다 한 번씩 가족 체험을 엽니다. 지금까지 약 1,300명이 다녀갔습니다.</p>
+    <a class="btn" href="#contact">다음 일정 문의하기 &rarr;</a>
+  </div>
+</div>
+
+<section class="sec soft" id="history">
+  <div class="wrap">
+    <div class="hd">
+      <div class="eyebrow">연혁</div>
+      <h2>걸어온 길</h2>
+    </div>
+    <ol class="tl" style="padding:0;margin:0">
+      {% for t in pf.timeline %}
+      {% case t.type %}{% when 'education' %}{% assign lbl = '학업' %}{% when 'work' %}{% assign lbl = '경력' %}{% when 'award' %}{% assign lbl = '수상' %}{% else %}{% assign lbl = '전환점' %}{% endcase %}
+      <li><b>{{ t.period | replace: ' – ', '–' }}</b><small class="k-{{ t.type }}">{{ lbl }}</small><p>{{ t.title }}</p></li>
+      {% endfor %}
+    </ol>
+    <div class="certs">{% for c in pf.certifications %}<span><b>{{ c.name }}</b> {{ c.year }}</span>{% endfor %}</div>
+  </div>
+</section>
+
+<section class="sec" id="harvest">
+  <div class="wrap">
+    <div class="hd">
+      <div class="eyebrow">농사 기록</div>
+      <h2>토종 콩 수확, 5년 새 45% 늘었습니다</h2>
+      <p class="lead">콩 재배 면적을 6,000㎡에서 8,000㎡로 넓히며 수확량이 1,020kg에서 1,480kg이 됐습니다.</p>
+    </div>
+    <div class="chartbox">
+      <div class="ctop">
+        <div class="seg" id="years" aria-label="연도"></div>
+        <div class="seg" id="metric" aria-label="지표">
+          <button data-m="harvest_kg" aria-pressed="true">수확량</button>
+          <button data-m="area_m2" aria-pressed="false">재배 면적</button>
+        </div>
+      </div>
+      <div id="rows"></div>
+      <p class="note">막대 옆 작은 숫자는 전년 대비 변화입니다. 노란 막대가 그해 가장 큰 값입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="blog">
+  <div class="wrap">
+    <div class="hd">
+      <div class="eyebrow">들녘 일지</div>
+      <h2>밭에서 쓴 글</h2>
+    </div>
+    <div class="posts">{% for post in site.posts limit:3 %}{% include post-card.html post=post %}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>꾸러미, 체험, 종자 나눔이 궁금하다면</h2>
+        <p class="lead" style="margin:14px 0 24px">편하게 연락 주세요. 밭일 때문에 답장이 하루쯤 늦을 수 있습니다.</p>
+        <a class="btn p" href="mailto:{{ pf.contact.email }}">메일 보내기</a>
+        <ul class="clist">
+          <li><span>이메일</span>{{ pf.contact.email }}</li>
+          <li><span>전화</span>{{ pf.contact.phone }}</li>
+          <li><span>인스타그램</span>{{ pf.contact.instagram }}</li>
+        </ul>
+      </div>
+      <div class="card">
+        <img src="{{ '/images/avatar.svg' | relative_url }}" alt="">
+        <div><strong>{{ pf.name }}</strong><p>{{ pf.farm.name }} 대표<br>솔뫼 여성농업인 작목반 반장</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>window.CROPS = {{ site.data.crops | jsonify }};</script>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>

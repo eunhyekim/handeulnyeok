@@ -1,0 +1,10 @@
+title: "한들녘 · 들녘살이 농장"
+description: "토종 콩과 잡곡을 기르고, 밭에서 사람을 잇는 농부 한들녘의 홈페이지"
+lang: ko
+url: "https://eunhyekim.github.io"
+baseurl: "/handeulnyeok"
+timezone: Asia/Seoul
+markdown: kramdown
+permalink: /blog/:year/:month/:day/:title/
+exclude:
+  - README.md
