@@ -1,0 +1,52 @@
+{
+  "_note": "홈페이지 제작 실습용 가상 인물 데이터입니다. 모든 이름·지명·연락처는 가상입니다.",
+  "name": "한들녘",
+  "nameEn": "Han Deulnyeok",
+  "title": "밭작물 농업인 · 들녘살이 농장 대표",
+  "tagline": "토종 콩과 잡곡을 기르고, 밭에서 사람을 잇는 농부",
+  "location": "가온군 솔뫼면",
+  "farm": {
+    "name": "들녘살이 농장",
+    "founded": "2017-03",
+    "areaHa": 2.4,
+    "certification": "유기농 인증 (2019~)"
+  },
+  "contact": {
+    "email": "hello@deulnyeok-farm.example",
+    "phone": "010-0000-0000",
+    "blog": "https://blog.example/deulnyeok",
+    "instagram": "@deulnyeok.farm"
+  },
+  "about": "식물자원학을 전공하고 농업기술센터에서 4년간 품종 시험 재배를 도운 뒤, 2016년 솔뫼면으로 귀농했습니다. 사라져 가는 토종 콩을 다시 심고 지키는 일, 밭에서 거둔 것을 정직하게 전하는 일을 합니다.",
+  "stats": [
+    { "label": "재배 품목", "value": "9종" },
+    { "label": "복원한 토종 콩", "value": "12품종" },
+    { "label": "꾸러미 정기 회원", "value": "140가구" },
+    { "label": "체험 참가자", "value": "1,300명+" }
+  ],
+  "skills": [
+    "밭작물 재배",
+    "토종 종자 보존",
+    "친환경 농법",
+    "스마트 관수",
+    "농산물 가공",
+    "체험 프로그램 기획",
+    "작목반 운영"
+  ],
+  "timeline": [
+    { "period": "2007 – 2011", "title": "가온대학교 식물자원학과", "type": "education" },
+    { "period": "2011 – 2015", "title": "가온군 농업기술센터 연구 보조원", "type": "work" },
+    { "period": "2016", "title": "솔뫼면 귀농 · 유기농업기능사 취득", "type": "milestone" },
+    { "period": "2017", "title": "들녘살이 농장 설립", "type": "work" },
+    { "period": "2019", "title": "유기농 인증 취득 · 콩밭 학교 시작", "type": "milestone" },
+    { "period": "2021", "title": "솔뫼 여성농업인 작목반 반장 · 친환경 우수 농가상", "type": "award" },
+    { "period": "2024", "title": "들녘 청국장 공동 가공 시작 · 토종 종자 지킴이 감사패", "type": "award" }
+  ],
+  "certifications": [
+    { "name": "유기농업기능사", "year": 2016 },
+    { "name": "종자기능사", "year": 2018 },
+    { "name": "농촌체험지도사 과정 수료", "year": 2019 },
+    { "name": "6차 산업 창업 실무 과정 수료", "year": 2023 },
+    { "name": "드론 방제 기초 과정 수료", "year": 2025 }
+  ]
+}
